@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build: .
+    container_name: weather-pipeline
+    environment:
+      - WEATHER_API_KEY=693f02dd4fb37aa7402cc2428f6f350f
+      - FETCH_INTERVAL=600      # fetch every 10 minutes
+    volumes:
+      - weather_data:/app       # persist the SQLite database
+    restart: unless-stopped
+
+volumes:
+  weather_data:

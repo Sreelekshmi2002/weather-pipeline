@@ -1,0 +1,24 @@
+stages:
+  - test
+  - build
+
+run-tests:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -r requirements.txt
+    - pytest tests/ -v --tb=short
+  only:
+    - main
+    - merge_requests
+
+build-image:
+  stage: build
+  image: docker:24.0
+  services:
+    - docker:24.0-dind
+  script:
+    - docker build -t weather-pipeline:latest .
+    - echo "✅ Docker image built successfully"
+  only:
+    - main
